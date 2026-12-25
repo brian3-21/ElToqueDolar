@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ElToqueDolar</RootNamespace>
+    <AssemblyName>ElToqueDolar</AssemblyName>
+    <ApplicationIcon>Assets\dolar.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+    <Version>1.0.0</Version>
+    <Product>ElToque Dólar</Product>
+    <AssemblyTitle>ElToque Dólar</AssemblyTitle>
+    <Description>Precio del dólar de elTOQUE en la bandeja del sistema de Windows.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\dolar.ico" LogicalName="ElToqueDolar.dolar.ico" />
+    <!-- Si existe .env en la raíz del repo, se copia junto al ejecutable (y nunca se versiona). -->
+    <None Update=".env" Condition="Exists('.env')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
